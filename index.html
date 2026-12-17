@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objetos en JavaScript</title>
+<style>
+body{max-width:850px;margin:5vh auto;padding:0 5%;font:16px/1.5 system-ui;color:#132e44;background:#f3f7fa}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+button{font:inherit;text-align:left;padding:9px 13px;color:#114b54;background:white;border:1px solid #bfd4dc;border-radius:7px;cursor:pointer}
+button:hover,button:focus{background:#096b69;color:white}
+pre{background:#132e44;color:#f0fffa;border-radius:10px;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:100px}
+</style>
+<main>
+<h1>Objetos en JavaScript</h1>
+<p>Elige un ejercicio. También puedes ver los resultados en la consola (F12).</p><nav><button onclick="iniciar(1)">1. Ficha del aprendiz</button>
+<button onclick="iniciar(2)">2. Actualizar perfil</button>
+<button onclick="iniciar(3)">3. Producto en oferta</button>
+<button onclick="iniciar(4)">4. Reserva de rafting</button>
+<button onclick="iniciar(5)">5. Boletín de notas</button>
+<button onclick="iniciar(6)">6. Glosario de backend</button>
+<button onclick="iniciar(7)">7. Contador de palabras</button>
+<button onclick="iniciar(8)">8. Inventario del local</button>
+<button onclick="iniciar(9)">9. Ficha con dirección</button>
+<button onclick="iniciar(10)">10. Copias y referencias</button>
+<button onclick="iniciar(11)">11. Pedido de domicilio</button>
+<button onclick="iniciar(12)">12. Comparar objetos</button>
+<button onclick="iniciar(13)">13. Boletín 2.0</button>
+<button onclick="iniciar(14)">14. Reporte de inventario</button>
+<button onclick="iniciar(15)">15. Invertir diccionario</button></nav>
+<h2>Resultados</h2>
+<pre id="salida" aria-live="polite"></pre>
+</main>
+<script>
+const salida = document.getElementById("salida")
+const imprimir = console.log.bind(console)
+console.log = function () {
+    imprimir.apply(console, arguments)
+    salida.textContent += Array.from(arguments).join(" ") + "\n"
+}
+function iniciar(n) {
+    salida.textContent = "Ejercicio " + n + "\n\n"
+    try {
+        window["ejercicio" + n]()
+    } catch (error) {
+        if (error.message !== "Cancelado") throw error
+        salida.textContent += "Ejercicio cancelado."
+    }
+}
+</script>
+<script src="ejercicios.js"></script>
+</html>
